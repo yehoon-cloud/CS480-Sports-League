@@ -1,14 +1,11 @@
--- =====================================================================
--- CS 480 Term Project, Deliverable 3: Sample data
--- Lakeshore Community Soccer League, one season (14 rounds, 8 teams).
--- Run after schema.sql:   mysql < data.sql
---
--- Status as of 2026-11-22: rounds 1 to 12 played (one match postponed),
--- rounds 13 and 14 scheduled. Every team plays every other team twice.
--- Data is synthetic: all names and phone numbers are made up.
--- =====================================================================
 
-USE lcsl;
+-- CS 480 Term Project, Deliverable 3
+-- Lakeshore Community Soccer League (LCSL)
+-- Sample Data
+
+-- League consists of 1 season, 8 teams, 112 players, 4 venues, 20 referees, and 56 matches
+
+USE soccer_league_db;
 
 -- team (8 rows; the client's league has 8 teams)
 INSERT INTO team (team_num, team_name, neighborhood, year_joined) VALUES
@@ -1830,3 +1827,5 @@ INSERT INTO goal (goal_num, match_num, scorer_num, assist_num, minute, is_own_go
   (112, 47, 221, 223, 68, FALSE),
   (113, 47, 217, NULL, 71, FALSE),
   (114, 47, 228, NULL, 86, FALSE);
+
+
