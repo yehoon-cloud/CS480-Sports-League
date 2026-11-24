@@ -1,16 +1,6 @@
--- =====================================================================
--- CS 480 Term Project, Deliverable 3: Sample data
--- Lakeshore Community Soccer League, one season (14 rounds, 8 teams).
--- Run after schema.sql:   mysql < data.sql
---
--- Status as of 2026-11-22: rounds 1 to 12 played (one match postponed),
--- rounds 13 and 14 scheduled. Every team plays every other team twice.
--- Data is synthetic: all names and phone numbers are made up.
--- =====================================================================
+-- LCSL sample data: one season, 8 teams, 14 rounds (synthetic). Run after schema.sql.
+USE LCSL;
 
-USE lcsl;
-
--- team (8 rows; the client's league has 8 teams)
 INSERT INTO team (team_num, team_name, neighborhood, year_joined) VALUES
   (1, 'Blue Stars FC', 'Irving Park', 2025),
   (2, 'Golden Knights FC', 'Edgebrook', 2025),
@@ -20,22 +10,16 @@ INSERT INTO team (team_num, team_name, neighborhood, year_joined) VALUES
   (6, 'Logan Square SC', 'Logan Square', 2021),
   (7, 'Bridgeport Wolves', 'Bridgeport', 2023),
   (8, 'Lincoln Park Hawks', 'Lincoln Park', 2022);
-
--- zip_area (zip -> city, split out of venue for 3NF)
 INSERT INTO zip_area (zip_code, city) VALUES
   ('60624', 'Chicago'),
   ('60651', 'Chicago'),
   ('60619', 'Chicago'),
   ('60615', 'Chicago');
-
--- venue (4 city fields, as booked from the parks department)
 INSERT INTO venue (venue_num, venue_name, street, zip_code, capacity) VALUES
   (1, 'Northside Field', '2700 N Pine St', '60624', 125),
   (2, 'Westside Field', '2700 W Lumber Ave', '60651', 200),
   (3, 'Eastside Field', '1200 E Cedar Ave', '60619', 175),
   (4, 'Lakefront Field', '4800 S Lake Park Ave', '60615', 150);
-
--- referee (20 rows; referees 119 and 120 have no matches yet)
 INSERT INTO referee (referee_num, first_name, last_name, phone, cert_level) VALUES
   (101, 'Luka', 'Ayala', '312-555-1100', 1),
   (102, 'Josh', 'Davies', '312-555-1101', 2),
@@ -57,8 +41,6 @@ INSERT INTO referee (referee_num, first_name, last_name, phone, cert_level) VALU
   (118, 'Ivan', 'Petrov', '312-555-1117', 2),
   (119, 'Rosa', 'Santos', '312-555-1118', 1),
   (120, 'Leo', 'Adler', '312-555-1119', 2);
-
--- player (112 rows, 14 per team)
 INSERT INTO player (player_num, team_num, first_name, last_name, d_o_b, jersey_num) VALUES
   (201, 1, 'Ahmed', 'Iyer', '1985-05-23', 8),
   (202, 1, 'Diego', 'Murphy', '2003-10-03', 12),
@@ -172,8 +154,6 @@ INSERT INTO player (player_num, team_num, first_name, last_name, d_o_b, jersey_n
   (310, 8, 'Ahmed', 'Moore', '1989-05-03', 6),
   (311, 8, 'Kenji', 'Okafor', '1985-04-13', 25),
   (312, 8, 'Dante', 'Novak', '1989-02-02', 15);
-
--- player_position (155 rows, multivalued position, 1 to 3 per player)
 INSERT INTO player_position (player_num, position_name) VALUES
   (201, 'goalkeeper'),
   (202, 'forward'),
@@ -330,8 +310,6 @@ INSERT INTO player_position (player_num, position_name) VALUES
   (311, 'midfielder'),
   (311, 'forward'),
   (312, 'defender');
-
--- matches (56 rows: 56 pairings, 14 rounds, one postponed)
 INSERT INTO matches (match_num, match_date, kickoff_time, status, home_team_num, away_team_num, venue_num) VALUES
   (1, '2026-09-05', '09:00:00', 'played', 1, 8, 1),
   (2, '2026-09-05', '11:00:00', 'played', 2, 7, 2),
@@ -389,8 +367,6 @@ INSERT INTO matches (match_num, match_date, kickoff_time, status, home_team_num,
   (54, '2026-12-05', '11:00:00', 'scheduled', 8, 3, 3),
   (55, '2026-12-05', '13:00:00', 'scheduled', 7, 4, 4),
   (56, '2026-12-05', '15:00:00', 'scheduled', 6, 5, 1);
-
--- match_referee (126 rows, 1 center + 0 to 2 assistants per match)
 INSERT INTO match_referee (match_num, referee_num, role) VALUES
   (1, 105, 'center'),
   (1, 102, 'assistant'),
@@ -518,8 +494,6 @@ INSERT INTO match_referee (match_num, referee_num, role) VALUES
   (55, 115, 'center'),
   (56, 113, 'center'),
   (56, 107, 'assistant');
-
--- plays (1192 rows, played matches only)
 INSERT INTO plays (player_num, match_num, is_starter, minutes_played) VALUES
   (201, 1, TRUE, 90),
   (210, 1, TRUE, 68),
@@ -1713,8 +1687,6 @@ INSERT INTO plays (player_num, match_num, is_starter, minutes_played) VALUES
   (280, 47, TRUE, 90),
   (279, 47, FALSE, 17),
   (273, 47, FALSE, 14);
-
--- goal (114 rows; 5 own goals; 58 with an assist)
 INSERT INTO goal (goal_num, match_num, scorer_num, assist_num, minute, is_own_goal) VALUES
   (1, 1, 206, NULL, 38, FALSE),
   (2, 1, 203, 212, 44, FALSE),
