@@ -1,6 +1,13 @@
--- LCSL sample data: one season, 8 teams, 14 rounds (synthetic). Run after schema.sql.
-USE LCSL;
 
+-- CS 480 Term Project, Deliverable 3
+-- Lakeshore Community Soccer League (LCSL)
+-- Sample Data
+
+-- League consists of 1 season, 8 teams, 112 players, 4 venues, 20 referees, and 56 matches
+
+USE soccer_league_db;
+
+-- team (8 rows; the client's league has 8 teams)
 INSERT INTO team (team_num, team_name, neighborhood, year_joined) VALUES
   (1, 'Blue Stars FC', 'Irving Park', 2025),
   (2, 'Golden Knights FC', 'Edgebrook', 2025),
