@@ -136,7 +136,7 @@ CREATE TABLE match_referee (
 -- Table representing the relationship "plays" (R11)
 -- Each player can play in multiple matches
 -- Each match can have multiple players
--- Each participating player must belong to either the home team pr the away team of the match
+-- Each participating player must belong to either the home team or the away team of the match
 CREATE TABLE plays (
   player_num      INT               NOT NULL,
   match_num       INT               NOT NULL,
