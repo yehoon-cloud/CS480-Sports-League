@@ -173,3 +173,101 @@ CREATE TABLE goal (
   CHECK (minute BETWEEN 1 AND 120),
   CHECK (is_own_goal = TRUE OR is_own_goal = FALSE)
 );
+
+
+-- TRIGGERS
+
+
+DELIMITER //
+
+-- TRIGGER for R3: prevents a player from having more than three positions
+CREATE TRIGGER check_player_positions
+BEFORE INSERT ON player_position
+FOR EACH ROW
+BEGIN
+  IF (SELECT COUNT(*) FROM player_position
+      WHERE player_num = NEW.player_num) >= 3 THEN
+      SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'A player cannot be assigned to more than three positions';
+  END IF;
+END //
+
+
+-- TRIGGER for R11: prevents a player from participating in a match if they are not part of either the home team or the away team
+CREATE TRIGGER check_player_team
+BEFORE INSERT ON plays
+FOR EACH ROW
+BEGIN
+  IF (SELECT COUNT(*) FROM player
+      JOIN matches ON matches.match_num = NEW.match_num
+      WHERE player.player_num = NEW.player_num
+      AND player.team_num IN (matches.home_team_num, matches.away_team_num)) = 0 THEN
+      SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'A player has to be a part of either the home team or the away team of the match';
+  END IF;
+END //
+
+
+-- TRIGGER for R12: prevents a match from having more than one center referee or more than two assistant referees
+CREATE TRIGGER check_match_referees
+BEFORE INSERT ON match_referee
+FOR EACH ROW
+BEGIN
+  IF NEW.role = 'center' AND
+    (SELECT COUNT(*) FROM match_referee
+     WHERE match_num = NEW.match_num
+     AND role = 'center') >= 1 THEN
+
+     SIGNAL SQLSTATE '45000'
+     SET MESSAGE_TEXT = 'A match cannot have more than one center referee';
+  END IF;
+
+  IF NEW.role = 'assistant' AND
+    (SELECT COUNT(*) FROM match_referee
+     WHERE match_num = NEW.match_num
+     AND role = 'assistant') >= 2 THEN
+     SIGNAL SQLSTATE '45000'
+     SET MESSAGE_TEXT = 'A match cannot have more than two assistant referees';
+  END IF;
+END // 
+
+
+-- TRIGGER for R13: prevents a player from scoring a goal in a match if they are not part of either the home team or the away team
+CREATE TRIGGER check_goal_scorer_team
+BEFORE INSERT ON goal
+FOR EACH ROW
+BEGIN
+  IF (SELECT COUNT(*) FROM player
+      JOIN matches ON matches.match_num = NEW.match_num
+      WHERE player.player_num = NEW.scorer_num
+      AND player.team_num IN (matches.home_team_num, matches.away_team_num)) = 0 THEN
+      SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'A goal scorer has to be a part of either the home team or the away team of the match';
+  END IF;
+END //
+
+
+-- TRIGGER for R14: prevents the assisting player from being the goal scorer or being part of a different team than the goal scorer
+CREATE TRIGGER check_goal_assist
+BEFORE INSERT ON goal
+FOR EACH ROW
+BEGIN
+  IF NEW.assist_num IS NOT NULL THEN
+
+    IF NEW.assist_num = NEW.scorer_num THEN
+      SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'A goal scorer cannot also be the assisting player';
+    END IF;
+
+    IF (SELECT COUNT(*) FROM player AS scoring_player
+        JOIN player AS assisting_player ON scoring_player.team_num = assisting_player.team_num
+        WHERE scoring_player.player_num = NEW.scorer_num
+        AND assisting_player.player_num = NEW.assist_num) = 0 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'An assisting player has to be part of the same team as the goal scorer';
+    END IF;
+  END IF;
+END //  
+
+DELIMITER ;
+
