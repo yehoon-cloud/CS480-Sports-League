@@ -27,6 +27,7 @@ INSERT INTO venue (venue_num, venue_name, street, zip_code, capacity) VALUES
   (2, 'Westside Field', '2700 W Lumber Ave', '60651', 200),
   (3, 'Eastside Field', '1200 E Cedar Ave', '60619', 175),
   (4, 'Lakefront Field', '4800 S Lake Park Ave', '60615', 150);
+  (5, 'Riverside Field', '5200 S Brookview Ave', '60615', 150);
 INSERT INTO referee (referee_num, first_name, last_name, phone, cert_level) VALUES
   (101, 'Luka', 'Ayala', '312-555-1100', 1),
   (102, 'Josh', 'Davies', '312-555-1101', 2),
