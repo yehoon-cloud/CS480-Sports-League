@@ -1,0 +1,9 @@
+# Optional: a throwaway MySQL 8 for the demo.  docker compose -f app/docker-compose.yml up -d
+# The app loads schema.sql + data.sql into it on first start.
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    ports:
+      - "3306:3306"
