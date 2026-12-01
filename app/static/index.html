@@ -1,88 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LCSL League Manager</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="/styles.css">
+   <meta charset="UTF-8">
+   <title>LCSL League Manager</title>
+   <link rel="stylesheet" href="styles.css">
+   <script src="app.js" defer></script>
 </head>
+
 <body>
-<div class="shell">
-  <aside class="side">
-    <a class="brand" href="#/">
-      <div class="ball">LC</div>
-      <div><b>LCSL League<br>Manager</b><small>Lakeshore Community Soccer League</small></div>
-    </a>
-    <nav class="nav" id="nav">
-      <div class="nav-group">League</div>
-      <a href="#/" data-r=""><span class="ico">◎</span>Matchday</a>
-      <a href="#/schedule" data-r="schedule"><span class="ico">▦</span>Schedule</a>
-      <a href="#/results" data-r="results"><span class="ico">⚽</span>Results</a>
-      <a href="#/standings" data-r="standings"><span class="ico">≡</span>Standings</a>
-      <div class="nav-group">People &amp; places</div>
-      <a href="#/teams" data-r="teams"><span class="ico">⬢</span>Teams</a>
-      <a href="#/players" data-r="players"><span class="ico">☺</span>Players</a>
-      <a href="#/officials" data-r="officials"><span class="ico">⚑</span>Officials</a>
-      <a href="#/venues" data-r="venues"><span class="ico">⌂</span>Venues</a>
-      <div class="nav-group">Database</div>
-      <a href="#/operations" data-r="operations"><span class="ico">⇄</span>Operations</a>
-      <a href="#/lab" data-r="lab"><span class="ico">⛨</span>Integrity Lab</a>
-      <a href="#/schema" data-r="schema"><span class="ico">⊞</span>Schema</a>
-      <a href="#/requirements" data-r="requirements"><span class="ico">✓</span>Requirements</a>
-      <a href="#/console" data-r="console"><span class="ico">›_</span>SQL Console</a>
-    </nav>
-    <svg class="pitchmark" viewBox="0 0 244 190" preserveAspectRatio="none" fill="none" stroke="#eeeadd" stroke-width="2"><line x1="0" y1="8" x2="244" y2="8"/><circle cx="122" cy="8" r="52"/><circle cx="122" cy="8" r="3" fill="#eeeadd"/><rect x="62" y="130" width="120" height="70"/><rect x="92" y="164" width="60" height="40"/><path d="M95 130 A30 30 0 0 1 149 130"/></svg>
-    <div class="foot">
-      <div id="dbstat"><span class="dot"></span>connecting…</div>
-      <div style="margin-top:8px">Rudhva Patel · Jinghui Pang<br>Yehoon Choi · Alexandru Demidetchi</div>
-      <div style="margin-top:8px"><span class="kbd">/</span> search &nbsp; <span class="kbd">T</span> tour &nbsp; <span class="kbd">P</span> presenter</div>
-    </div>
-  </aside>
-  <div class="main">
-    <header class="topbar">
-      <div>
-        <h1 id="title">Overview</h1>
-        <div class="sub" id="subtitle"></div>
-      </div>
-      <div class="row" id="pagechips"></div>
-      <div class="spacer"></div>
-      <div class="gsearch" id="gsearch">
-        <span class="mag">⌕</span>
-        <input id="gq" type="text" autocomplete="off" spellcheck="false" placeholder="Search teams, players, refs, venues…" aria-label="Search the league">
-        <span class="hint kbd muted">/</span>
-        <div class="sp" id="sp" role="listbox"></div>
-      </div>
-      <button class="btn" id="presentBtn" title="Larger type for projectors (P)">Presenter</button>
-      <button class="btn primary" id="tourBtn" title="Guided demo (T)">▶ Tour</button>
-    </header>
-    <main class="content" id="view"><div class="loading">Loading…</div></main>
-  </div>
-</div>
 
-<div class="drawer-bg" id="drawerBg"></div>
-<aside class="drawer" id="drawer">
-  <div class="dh"><div style="flex:1"><div class="row" id="drawerChips"></div><h3 id="drawerTitle" style="margin-top:6px">SQL</h3></div><button class="btn sm" id="drawerClose">Close ✕</button></div>
-  <div class="db" id="drawerBody"></div>
-</aside>
+   <h1>Lakeshore Community Soccer League</h1>
+   <p>League Database Management System</p>
 
-<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+   <!-- Navigation -->
+   <nav>
+       <button onclick="showSection('players')">Players</button>
+       <button onclick="showSection('search')">Search Players</button>
+       <button onclick="showSection('standings')">League Standings</button>
+       <button onclick="showSection('add-player')">Add Player</button>
+   </nav>
 
-<div class="tour" id="tour">
-  <div style="flex:1">
-    <div class="step" id="tourStep"></div>
-    <div class="ttl" id="tourTitle"></div>
-    <div class="txt" id="tourText"></div>
-    <div class="dots" id="tourDots"></div>
-  </div>
-  <div class="row" style="flex-wrap:nowrap">
-    <button class="btn sm" id="tourPrev">← Back</button>
-    <button class="btn sm primary" id="tourNext">Next →</button>
-    <button class="btn sm" id="tourEnd">End</button>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
-<script src="/app.js"></script>
+   <!-- Feature 1: Player list -->
+   <section id="players">
+
+       <h2>Players</h2>
+
+       <button onclick="loadPlayers()">Load Players</button>
+
+       <div id="players-table"></div>
+
+       <h3>SQL Query</h3>
+       <pre id="players-sql"></pre>
+
+   </section>
+
+   <!-- Feature 2: Parameterized search -->
+   <section id="search" hidden>
+
+       <h2>Search Players</h2>
+
+       <label for="search-name">Player Name:</label>
+       <input type="text" id="search-name">
+
+       <button onclick="searchPlayers()">Search</button>
+
+       <div id="search-table"></div>
+
+       <h3>SQL Query</h3>
+       <pre id="search-sql"></pre>
+
+   </section>
+
+   <!-- Feature 3: League standings report -->
+   <section id="standings" hidden>
+
+       <h2>League Standings</h2>
+
+       <button onclick="loadStandings()">Load Standings</button>
+
+       <div id="standings-table"></div>
+
+       <h3>SQL Query</h3>
+       <pre id="standings-sql"></pre>
+
+   </section>
+
+   <!-- Feature 4: Player insertion -->
+   <section id="add-player" hidden>
+
+       <h2>Add Player</h2>
+
+       <form id="player-form">
+
+           <label for="player_num">Player Number:</label>
+           <input type="number" id="player_num" required>
+
+           <label for="first_name">First Name:</label>
+           <input type="text" id="first_name" required>
+
+           <label for="last_name">Last Name:</label>
+           <input type="text" id="last_name" required>
+
+           <label for="d_o_b">Date of Birth:</label>
+           <input type="date" id="d_o_b" required>
+
+           <label for="team_num">Team Number:</label>
+           <input type="number" id="team_num" required>
+
+           <label for="jersey_num">Jersey Number:</label>
+           <input type="number" id="jersey_num" required>
+
+           <button type="submit">Add Player</button>
+
+       </form>
+
+       <p id="insert-message"></p>
+
+       <h3>SQL Query</h3>
+       <pre id="insert-sql"></pre>
+
+   </section>
+
 </body>
+
 </html>

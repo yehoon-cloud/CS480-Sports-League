@@ -1,7 +1,19 @@
-#!/usr/bin/env bash
-# One-command launcher: creates a venv, installs PyMySQL, starts the server.
+#!/bin/bash
+
 set -e
+
 cd "$(dirname "$0")"
-[ -d .venv ] || python3 -m venv .venv
-.venv/bin/pip install -q -r requirements.txt
-exec .venv/bin/python server.py "$@"
+
+# creates a virtual environment if one does not exist
+if [ ! -d ".venv" ]; then
+   python3 -m venv .venv
+fi
+
+# activates the virtual environment
+source .venv/bin/activate
+
+# installs the required Python dependency
+pip install PyMySQL
+
+# starts the application server
+python server.py
