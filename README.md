@@ -1,43 +1,48 @@
-# Lakeshore Community Soccer League (LCSL) Database
+# Lakeshore Community Soccer League
 
-CS 480 Database Systems · Term Project
-Rudhva Patel · Jinghui Pang · Yehoon Choi · Alexandru Demidetchi
+A lightweight web application for interacting with the soccer league database, using HTML, CSS, and JavaScript for the frontend and Python with PyMySQL for the backend.
 
-A MySQL database for a weekend adult soccer league that was being run out of spreadsheets:
-8 teams of about 14 players, a double round robin (56 matches) on city fields, referees,
-every goal and assist, and every player's minutes. One season at a time.
+## Requirements
 
-## Files
+- Python 3
+- MySQL 8
+- Web browser
 
-| File | Milestone | What it is |
-|---|---|---|
-| `CS480_-_Final_Project-M1-Requirements.pdf` | M1 | Client brief, interview, requirements R1–R14 and Q1–Q11 |
-| `CS_480_D2_ER_Design.pdf` | M2 | ER diagram, relationship table, design decisions |
-| `D3_schema.md` / `D3_schema.pdf` | M3 | Relational schema, 3NF check, schema diagram |
-| `schema.sql` | M3 | Creates `soccer_league_db`: 10 tables, keys, CHECKs, 5 triggers |
-| `data.sql` | M3 | Sample season: 8 teams, 112 players, 5 venues, 20 referees, 56 matches |
-| `queries.sql` | M4 | Views `goal_credit` and `match_score`, queries Q1–Q11 |
-| `app/` | Demo | Web front end that runs the SQL above (see `app/README.md`) |
+## Setup
 
-## Load the database
+Start MySQL. If the database has not already been initialized, run the following commands from the root directory of the repository:
 
 ```bash
 mysql -u root -p < schema.sql
 mysql -u root -p < data.sql
-mysql -u root -p < queries.sql    # creates the views and runs Q1–Q11
+mysql -u root -p < queries.sql
 ```
 
-Note: Q11 in `queries.sql` ends with `COMMIT`, so running the file moves match 49 to venue 4.
-Reload `schema.sql` and `data.sql` to get the original data back.
-
-## Run the front end
-
-Needs MySQL 8 and Python 3.10+.
+If your MySQL account requires a password, run:
 
 ```bash
-docker compose -f app/docker-compose.yml up -d   # or use your own MySQL
-./app/run.sh                                     # then open http://localhost:8000
+export DB_PASSWORD="your_password"
 ```
 
-The app loads `schema.sql` and `data.sql` itself on first start. If your MySQL root user has
-a password: `DB_PASSWORD=yourpassword ./app/run.sh`. More in `app/README.md`.
+## Run the application
+
+From the root directory of the repository, run:
+
+```bash
+./app/run.sh
+```
+
+The script creates a virtual environment, installs PyMySQL, and starts the server.
+
+Open http://localhost:8000 in your web browser.
+
+Press Ctrl+C to stop the server.
+
+## Features
+
+- Players: View all players in the database.
+- Search Players: Search for players by first or last name.
+- League Standings: View the league standings report from D4.
+- Add Player: Insert a new player and display any database constraint errors.
+
+All SQL statements that accept user input are parameterized.
